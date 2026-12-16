@@ -51,5 +51,34 @@ This project adopts a **Modular Monolith** architecture based on **Clean Archite
 ## 🌐Architecture System
 ![architecture](image/architecture.png)
 
+## Channel API
+
+Channel management is scoped to the authenticated user. Both resources currently
+support Facebook fanpages only; the platform is stored and returned as `FANPAGE`.
+Deleting a channel is a soft delete. Each owner may only use a channel URL once
+per resource, and duplicate URLs return `409 Conflict`.
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `POST` | `/api/v1/channels` | Add one of the user's own channels |
+| `GET` | `/api/v1/channels` | List the user's own non-deleted channels |
+| `PUT` | `/api/v1/channels/{id}` | Update an owned channel |
+| `DELETE` | `/api/v1/channels/{id}` | Soft-delete an owned channel |
+| `POST` | `/api/v1/followed-channels` | Add a channel to follow |
+| `GET` | `/api/v1/followed-channels` | List followed channels |
+| `PUT` | `/api/v1/followed-channels/{id}` | Update a followed channel |
+| `DELETE` | `/api/v1/followed-channels/{id}` | Soft-delete a followed channel |
+
+Create/update requests use `channelUrl`, `displayName`, and `isActive`.
+`channelUrl` must be a valid HTTPS URL. Followed channel responses additionally
+include `lastFetchedAt`, which starts as `null`; the fetch integration can record
+successful collection through `FollowedChannelService.recordFetchCompleted`.
+
+The Flyway migration creates `channels` and `followed_channels` with a foreign
+key to `users`, a per-user unique constraint on `channel_url`, and a check that
+the current platform is `FANPAGE`. Both tables keep soft-deleted rows and index
+by `user_id`/`status`; the followed-channel table also stores `last_fetched_at`.
+All reads and mutations are scoped by the authenticated `user_id`.
+
 ##  🧱 ERD
 

@@ -25,7 +25,13 @@ public enum ErrorCode {
 
     // Persona
     PERSONA_NOT_FOUND("PERSONA-001", "Persona not found"),
-    PERSONA_FORBIDDEN("PERSONA-002", "You do not have permission to access this persona");
+    PERSONA_FORBIDDEN("PERSONA-002", "You do not have permission to access this persona"),
+
+    // Channel
+    CHANNEL_NOT_FOUND("CHANNEL-001", "Channel not found"),
+    CHANNEL_URL_ALREADY_EXISTS("CHANNEL-002", "Channel URL already exists"),
+    FOLLOWED_CHANNEL_NOT_FOUND("FOLLOWED-CHANNEL-001", "Followed channel not found"),
+    FOLLOWED_CHANNEL_URL_ALREADY_EXISTS("FOLLOWED-CHANNEL-002", "Followed channel URL already exists");
 
     private final String code;
 

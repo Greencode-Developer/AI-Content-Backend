@@ -14,7 +14,8 @@ public class ErrorHttpStatusMapper {
             case METHOD_NOT_ALLOWED -> HttpStatus.METHOD_NOT_ALLOWED;
             case USER_FORBIDDEN, PERSONA_FORBIDDEN -> HttpStatus.FORBIDDEN;
             case USER_NOTFOUND, USER_UNAUTHORIZED -> HttpStatus.UNAUTHORIZED;
-            case PERSONA_NOT_FOUND -> HttpStatus.NOT_FOUND;
+            case PERSONA_NOT_FOUND, CHANNEL_NOT_FOUND, FOLLOWED_CHANNEL_NOT_FOUND -> HttpStatus.NOT_FOUND;
+            case CHANNEL_URL_ALREADY_EXISTS, FOLLOWED_CHANNEL_URL_ALREADY_EXISTS -> HttpStatus.CONFLICT;
             default -> HttpStatus.INTERNAL_SERVER_ERROR;
         };
     }
